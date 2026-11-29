@@ -533,3 +533,8 @@ html, body {
         margin: 20px 0;
     }
 }
+/* Documentação: home.css
+   - Finalidade: estilos da página inicial (index.html).
+   - Uso: layout principal, banners, seções de destaque e tipografia.
+   - Observação: manter consistência de classes com demais arquivos (ex.: btn-primary).
+*/

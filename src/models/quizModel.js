@@ -18,36 +18,40 @@ function salvar_resultado(id_usuario, id_quiz, acertos, total_questoes, pontuaca
 }
 
 // Model: buscarPorId
-// Busca um quiz pelo id na tabela 'quiz' para saber o total de questões e a pontuação máxima.
 function buscarPorId(id_quiz) {
     var instrucaoSql = `
         SELECT id_quiz, nome, total_questoes, pontuacao_maxima
-        FROM vw_quiz
+        FROM quiz
         WHERE id_quiz = ${id_quiz};
     `;
     return database.executar(instrucaoSql);
 }
 
 // Model: buscarDesempenho
-// Busca o resumo de desempenho do usuário nos quizzes (usado nas KPIs da dashboard).
-// Soma as tentativas do usuário na tabela 'tentativa_quiz'.
 function buscarDesempenho(id_usuario) {
     var instrucaoSql = `
-        SELECT pontuacao_total, total_de_acertos, percentual_geral, quizzes_concluidos
-        FROM vw_desempenho_usuario
+        SELECT 
+            COALESCE(SUM(pontuacao), 0) AS pontuacao_total,
+            COALESCE(SUM(acertos), 0) AS total_de_acertos,
+            COALESCE(ROUND(SUM(acertos) / SUM(total_questoes) * 100, 2), 0) AS percentual_geral,
+            COUNT(*) AS quizzes_concluidos
+        FROM tentativa_quiz
         WHERE id_usuario = ${id_usuario};
     `;
     return database.executar(instrucaoSql);
 }
 
 // Model: buscarRanking
-// Busca o ranking de usuarios com a maior pontuacao em cada quiz (top 3).
-// Para cada usuario, considera apenas a maior pontuacao de cada quiz e soma esses valores.
+// Soma todas as pontuações de cada usuário e pega os 3 maiores
 function buscarRanking() {
-    // Ler a partir da view vw_ranking (criada no script do banco)
     var instrucaoSql = `
-        SELECT idUsuario, nomeUsuario, pontuacao_total
-        FROM vw_ranking
+        SELECT 
+            u.id AS idUsuario,
+            u.nome AS nomeUsuario,
+            SUM(t.pontuacao) AS pontuacao_total
+        FROM usuario AS u
+        INNER JOIN tentativa_quiz AS t ON u.id = t.id_usuario
+        GROUP BY u.id, u.nome
         ORDER BY pontuacao_total DESC
         LIMIT 3;
     `;
@@ -55,24 +59,28 @@ function buscarRanking() {
 }
 
 // Model: buscarMaiorPontuacaoPorQuiz
-// Busca a maior pontuação de cada quiz realizado pelo usuário informado.
 function buscarMaiorPontuacaoPorQuiz(id_usuario) {
     var instrucaoSql = `
-        SELECT quiz_id, titulo, maior_pontuacao
-        FROM vw_maior_pontuacao_por_quiz
-        WHERE id_usuario = ${id_usuario}
-        ORDER BY quiz_id;
+        SELECT 
+            q.id_quiz AS quiz_id,
+            q.nome AS titulo,
+            MAX(t.pontuacao) AS maior_pontuacao
+        FROM tentativa_quiz AS t
+        INNER JOIN quiz AS q ON t.id_quiz = q.id_quiz
+        WHERE t.id_usuario = ${id_usuario}
+        GROUP BY q.id_quiz, q.nome
+        ORDER BY q.id_quiz;
     `;
     return database.executar(instrucaoSql);
 }
 
 // Model: buscarPosicaoUsuario
-// Busca a posicao do usuario no ranking, considerando apenas a maior pontuacao
-// de cada quiz como pontuacao final do usuario.
+// Soma a pontuação do usuário logado; se não jogou, retorna 0
 function buscarPosicaoUsuario(id_usuario) {
     var instrucaoSql = `
-        SELECT posicao, pontuacao_total
-        FROM vw_posicao_usuario
+        SELECT 
+            COALESCE(SUM(pontuacao), 0) AS pontuacao_total
+        FROM tentativa_quiz
         WHERE id_usuario = ${id_usuario};
     `;
     return database.executar(instrucaoSql);

@@ -666,3 +666,28 @@ hr {
     font-weight: bold;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
 }
+/* Documentação: quiz.css
+   - Finalidade: estilos específicos para as páginas de quiz.
+   - Uso: classes aplicadas às labels de alternativas, estados de sucesso/erro, layout do container do quiz e botões.
+   - Observação: algumas classes são referenciadas no JS (por exemplo text-success-with-bg, text-danger-with-bg, text-warning-with-bg, text-new-gray).
+*/
+
+/* Classe usada para destacar alternativa correta (adicionada via JS) */
+.text-success-with-bg {
+    /* destaque positivo */
+}
+
+/* Classe usada para destacar alternativa incorreta (adicionada via JS) */
+.text-danger-with-bg {
+    /* destaque de erro */
+}
+
+/* Classe usada para aviso/resultado médio (adicionada via JS) */
+.text-warning-with-bg {
+    /* destaque de atenção */
+}
+
+/* Classe aplicada ao container do quiz ao finalizar para reduzir contraste (adicionada via JS) */
+.text-new-gray {
+    /* estado final do quiz */
+}

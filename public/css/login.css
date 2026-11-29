@@ -250,3 +250,8 @@ html, body {
     }
 }
 
+/* Documentação: login.css
+   - Finalidade: estilos da página de login.
+   - Uso: botões, campos de formulário, banners e responsividade da tela de login.
+   - Observação: sessao.js pode manipular elementos desta página (ex.: mostrar loading). 
+*/

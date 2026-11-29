@@ -244,3 +244,8 @@ html, body {
     }
 }
 
+/* Documentação: cadastro.css
+   - Finalidade: estilos da página de cadastro.
+   - Uso: formulários, validações visuais e mensagens de erro/sucesso.
+   - Observação: IDs e classes aqui devem corresponder aos usados em public/cadastro.html para que validações JS funcionem.
+*/
