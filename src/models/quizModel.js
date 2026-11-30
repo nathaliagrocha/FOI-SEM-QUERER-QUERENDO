@@ -31,7 +31,6 @@ function buscarPorId(id_quiz) {
 function buscarDesempenho(id_usuario) {
     var instrucaoSql = `
         SELECT 
-            COALESCE(SUM(t.pontuacao), 0) AS pontuacao_total,
             COALESCE(SUM(t.acertos), 0) AS total_de_acertos,
             COALESCE(ROUND(SUM(t.acertos) / NULLIF(SUM(t.total_questoes), 0) * 100, 2), 0) AS percentual_geral,
             COUNT(t.id_tentativa) AS quizzes_concluidos

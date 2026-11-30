@@ -149,16 +149,17 @@ html, body {
 }
 
 /* --- LADO DIREITO: DEGRADÊ E INFORMAÇÕES --- */
+/* --- PAINEL DIREITO DO CARD DE CADASTRO/LOGIN --- */
 .lado-degrade-info {
-    flex: 1;
-    background: linear-gradient(135deg, rgba(33, 119, 11, 0.8) 0%, rgba(243, 156, 18, 0.8) 100%);
-    backdrop-filter: blur(5px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 40px;
-    text-align: center;
-    color: #ffffff;
+    flex: 1;                                                                                /* Faz esse painel ocupar metade exata da largura do card (dividindo 50% / 50% com o formulário) */
+    background: linear-gradient(135deg, rgba(33, 119, 11, 0.8) 0%, rgba(243, 156, 18, 0.8) 100%); /* Cria um degradê diagonal (135 graus) que vai do verde para o laranja/amarelo com 80% de opacidade */
+    backdrop-filter: blur(5px);                                                             /* Desfoca em 5 pixels a imagem de fundo que passa por trás da transparência, mantendo o efeito de vidro */
+    display: flex;                                                                          /* Ativa o Flexbox para organizar os elementos internos (chapéu, frase e botão) */
+    justify-content: center;                                                                /* Centraliza todo o conteúdo horizontalmente dentro do painel */
+    align-items: center;                                                                    /* Centraliza todo o conteúdo verticalmente dentro do painel */
+    padding: 40px;                                                                          /* Cria uma margem interna de 40px nas bordas para o conteúdo não encostar nos limites */
+    text-align: center;                                                                     /* Centraliza o alinhamento das linhas de texto */
+    color: #ffffff;                                                                         /* Define a cor branca para todos os textos dentro desse painel */
 }
 
 .conteudo-direito {

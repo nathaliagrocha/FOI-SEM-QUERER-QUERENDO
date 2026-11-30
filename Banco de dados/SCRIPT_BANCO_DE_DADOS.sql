@@ -56,7 +56,6 @@ select * from quiz;
 
 -- 1. Cards de KPIs no topo: soma os pontos, soma os acertos, calcula a porcentagem de acerto e conta quantos quizzes o usuário concluiu
 SELECT 
-    SUM(t.pontuacao) AS pontuacao_total,
     SUM(t.acertos) AS total_de_acertos,
     ROUND(SUM(t.acertos) / SUM(t.total_questoes) * 100, 2) AS percentual_geral,
     COUNT(t.id_tentativa) AS quizzes_concluidos

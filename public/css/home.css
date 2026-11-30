@@ -73,16 +73,17 @@ html, body {
     z-index: 2;
 }
 /* Degradê suave na parte inferior do banner fazendo a transição para o fundo preto */
+/* --- PSEUDO-ELEMENTO PARA DEGRADÊ DE TRANSIÇÃO NA BASE --- */
 .container-principal::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 180px;
-    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.95) 90%, #000000);
-    pointer-events: none;
-    z-index: 2;
+    content: '';              /* Obrigatório no ::after para que o elemento virtual exista na página, mesmo sem texto */
+    position: absolute;       /* Posiciona o degradê livremente dentro do .container-principal (que deve ter position: relative) */
+    bottom: 0;                /* Cola o degradê exatamente na borda inferior do container */
+    left: 0;                  /* Alinha o degradê a partir do canto esquerdo */
+    width: 100%;              /* Faz a faixa de degradê cobrir toda a largura da tela */
+    height: 180px;            /* Define a altura da faixa de transição (180px de baixo para cima) */
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.95) 90%, #000000); /* Cria um degradê vertical que começa transparente em cima e escurece gradualmente até virar preto sólido (#000000) no final */
+    pointer-events: none;     /* Faz o clique do mouse "atravessar" essa camada invisível, evitando que ela bloqueie botões ou links que estejam por baixo */
+    z-index: 2;               /* Coloca o degradê por cima da imagem de fundo do container, mas abaixo de textos ou menus superiores */
 }
 
 /* Caixa de texto do banner principal */
@@ -137,19 +138,24 @@ html, body {
 
 /* --- NAVBAR MAIS TRANSPARENTE --- */
 .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background-color: rgba(255, 255, 255, 0.08); /* vidro translúcido */
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    padding: 20px 40px;
-    z-index: 9999;
+    /* --- TRAVA A NAVBAR PARADA NO TOPO --- */
+    position: fixed; /* Fixa a barra na janela do navegador, ignorando a rolagem (scroll) da página */
+    top: 0;          /* Cola a barra exatamente no limite superior da tela (0px do topo) */
+    left: 0;         /* Cola a barra no canto esquerdo da tela */
+    width: 100%;     /* Faz a barra ocupar 100% da largura da tela de ponta a ponta */
+    z-index: 9999;   /* Garante que a navbar fique sempre por cima de qualquer outro elemento ou imagem ao rolar */
+
+    /* --- CRIA O EFEITO DE VIDRO FOSCO (GLASSMORPHISM) --- */
+    background-color: rgba(255, 255, 255, 0.08); /* Fundo branco quase transparente (apenas 8% de opacidade) para deixar passar o fundo */
+    backdrop-filter: blur(8px);                  /* Desfoca em 8 pixels tudo o que passa por trás da barra, criando o aspecto de vidro */
+    -webkit-backdrop-filter: blur(8px);          /* Garante compatibilidade do desfoque em navegadores Safari e versões antigas baseadas em WebKit */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);     /* Adiciona uma sombra suave na borda inferior para dar profundidade e destacar o vidro do fundo */
+
+    /* --- ALINHAMENTO INTERNO DOS LINKS --- */
+    display: flex;                /* Ativa o Flexbox para alinhar os itens da barra em linha */
+    justify-content: flex-end;    /* Empurra os links de navegação para o lado direito da barra */
+    align-items: center;          /* Centraliza os links verticalmente dentro da altura da navbar */
+    padding: 20px 40px;           /* Cria um respiro interno de 20px em cima/baixo e 40px nas laterais */
 }
 
 .navbar-links {
@@ -325,54 +331,59 @@ html, body {
 }
 
 /* --- SEÇÃO DO CARROSSEL --- */
+/* --- CONTAINER EXTERNO DA GALERIA --- */
 .carrossel-container {
-    width: 100%;
-    max-width: 100%;
-    background-color: #000000;
-    position: relative;
-    z-index: 2;
-    padding: 0;
-    margin: 90px 0 0 0;
-    overflow: hidden;
+    width: 100%;               /* Faz o container ocupar 100% da largura da tela */
+    max-width: 100%;           /* Impede que o container ultrapasse a largura da janela */
+    background-color: #000000; /* Define fundo preto por trás das imagens (evita frestas claras durante o zoom) */
+    position: relative;        /* Cria contexto de posicionamento para trabalhar com o z-index */
+    z-index: 2;                /* Mantém a galeria acima de camadas de fundo da página */
+    padding: 0;                /* Remove qualquer espaçamento interno */
+    margin: 90px 0 0 0;        /* Dá um espaçamento de 90px no topo para não ficar escondido atrás da navbar fixa */
+    overflow: hidden;          /* Corta o excesso das imagens quando elas dão zoom para não gerar barra de rolagem horizontal */
 }
 
+/* --- ESTRUTURA VERTICAL DAS FILEIRAS --- */
 .carrossel-trilho {
-    display: flex;
-    flex-direction: column; 
-    gap: 0;                 
-    width: 100%;
-    max-width: 100%;
-    overflow: hidden; 
-    padding: 0;
-    margin: 0;
+    display: flex;             /* Ativa o Flexbox */
+    flex-direction: column;    /* Empilha as linhas de fotos uma embaixo da outra */
+    gap: 0;                    /* Cola as fileiras sem espaço entre elas */
+    width: 100%;               /* Ocupa toda a largura do container */
+    max-width: 100%;           /* Limita a largura ao máximo da tela */
+    overflow: hidden;          /* Garante que nada vaze para fora do trilho */
+    padding: 0;                /* Zera o espaçamento interno */
+    margin: 0;                 /* Zera a margem externa */
 }
 
+/* --- CADA LINHA HORIZONTAL DE FOTOS --- */
 .carrossel-linha {
-    display: flex;
-    gap: 0; 
-    width: 100%; 
-    margin: 0;
-    padding: 0;
+    display: flex;             /* Alinha as imagens lado a lado na horizontal */
+    gap: 0;                    /* Deixa as fotos coladas umas nas outras, formando um mosaico contínuo */
+    width: 100%;               /* Ocupa toda a largura disponível */
+    margin: 0;                 /* Remove margens */
+    padding: 0;                /* Remove espaçamentos internos */
 }
 
+/* --- ESTILO PADRÃO DE CADA IMAGEM --- */
 .carrossel-linha img {
-    height: 350px;         
-    flex: 1;               
-    width: 25%;            
-    object-fit: cover;     
-    display: block;
-    border: none;
-    border-radius: 0;      
-    filter: brightness(90%);
-    transition: transform 0.4s ease, filter 0.4s ease, z-index 0.4s ease;
+    height: 350px;             /* Fixa todas as imagens na mesma altura (350px) para manter o alinhamento */
+    flex: 1;                   /* Faz cada imagem dividir igualmente o espaço da linha */
+    width: 25%;                /* Define a proporção base para 4 imagens por linha (100% / 4 = 25%) */
+    object-fit: cover;         /* Preenche todo o espaço sem distorcer a foto, cortando apenas as sobras nas bordas */
+    display: block;            /* Remove o pequeno espaço fantasma que imagens inline costumam deixar embaixo */
+    border: none;              /* Garante que não haja bordas */
+    border-radius: 0;          /* Mantém os cantos retos para encaixar perfeitamente no mosaico */
+    filter: brightness(90%);   /* Escurece levemente (90% de brilho) as fotos em repouso */
+    transition: transform 0.4s ease, filter 0.4s ease, z-index 0.4s ease; /* Suaviza a animação de zoom, brilho e sobreposição em 0,4 segundos */
 }
 
+/* --- EFEITO AO PASSAR O MOUSE (HOVER) --- */
 .carrossel-linha img:hover {
-    transform: scale(1.08); 
-    filter: brightness(100%); 
-    position: relative;
-    z-index: 10; 
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8); 
+    transform: scale(1.08);                    /* Aumenta a imagem em 8% (efeito de zoom suave) */
+    filter: brightness(100%);                  /* Restaura o brilho original (100%), destacando a foto selecionada */
+    position: relative;                        /* Necessário para ativar o z-index sobre as imagens vizinhas */
+    z-index: 10;                               /* Joga a foto ampliada para cima das fotos ao lado */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8); /* Cria uma sombra escura projetada para dar sensação de profundidade/elevação */
 }
 
 /* --- SEÇÃO DE RODAPÉ (LEGADO) --- */
