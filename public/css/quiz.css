@@ -513,6 +513,17 @@ hr {
     flex: 1;
     min-height: 0;
 }
+/* Garante que o wrapper e o canvas tenham altura visível para o Chart.js */
+.grafico-wrapper {
+    min-height: 320px;
+    height: 100%;
+}
+
+#graficoBar {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
 
 /* =========================================
    TELA DE QUIZ (SELEÇÃO E PERGUNTAS NA MESMA PÁGINA)

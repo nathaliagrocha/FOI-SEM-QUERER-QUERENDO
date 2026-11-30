@@ -17,70 +17,53 @@ function salvar_resultado(id_usuario, id_quiz, acertos, total_questoes, pontuaca
     ]);
 }
 
-// Model: buscarPorId
+// Busca os dados básicos de um quiz específico pela view vw_quiz
 function buscarPorId(id_quiz) {
     var instrucaoSql = `
         SELECT id_quiz, nome, total_questoes, pontuacao_maxima
-        FROM quiz
+        FROM vw_quiz
         WHERE id_quiz = ${id_quiz};
     `;
     return database.executar(instrucaoSql);
 }
 
-// Model: buscarDesempenho
+// Busca os indicadores (KPIs) gerais do usuário na view vw_desempenho_usuario
 function buscarDesempenho(id_usuario) {
     var instrucaoSql = `
-        SELECT 
-            COALESCE(SUM(pontuacao), 0) AS pontuacao_total,
-            COALESCE(SUM(acertos), 0) AS total_de_acertos,
-            COALESCE(ROUND(SUM(acertos) / SUM(total_questoes) * 100, 2), 0) AS percentual_geral,
-            COUNT(*) AS quizzes_concluidos
-        FROM tentativa_quiz
+        SELECT pontuacao_total, total_de_acertos, percentual_geral, quizzes_concluidos
+        FROM vw_desempenho_usuario
         WHERE id_usuario = ${id_usuario};
     `;
     return database.executar(instrucaoSql);
 }
 
-// Model: buscarRanking
-// Soma todas as pontuações de cada usuário e pega os 3 maiores
+// Busca os 3 usuários com maior pontuação acumulada na view vw_ranking
 function buscarRanking() {
     var instrucaoSql = `
-        SELECT 
-            u.id AS idUsuario,
-            u.nome AS nomeUsuario,
-            SUM(t.pontuacao) AS pontuacao_total
-        FROM usuario AS u
-        INNER JOIN tentativa_quiz AS t ON u.id = t.id_usuario
-        GROUP BY u.id, u.nome
+        SELECT idUsuario, nomeUsuario, pontuacao_total
+        FROM vw_ranking
         ORDER BY pontuacao_total DESC
         LIMIT 3;
     `;
     return database.executar(instrucaoSql);
 }
 
-// Model: buscarMaiorPontuacaoPorQuiz
+// Busca a pontuação acumulada do usuário em cada quiz pela view vw_pontuacao_por_quiz
 function buscarMaiorPontuacaoPorQuiz(id_usuario) {
     var instrucaoSql = `
-        SELECT 
-            q.id_quiz AS quiz_id,
-            q.nome AS titulo,
-            MAX(t.pontuacao) AS maior_pontuacao
-        FROM tentativa_quiz AS t
-        INNER JOIN quiz AS q ON t.id_quiz = q.id_quiz
-        WHERE t.id_usuario = ${id_usuario}
-        GROUP BY q.id_quiz, q.nome
-        ORDER BY q.id_quiz;
+        SELECT quiz_id, titulo, pontuacao_total
+        FROM vw_pontuacao_por_quiz
+        WHERE id_usuario = ${id_usuario}
+        ORDER BY quiz_id;
     `;
     return database.executar(instrucaoSql);
 }
 
-// Model: buscarPosicaoUsuario
-// Soma a pontuação do usuário logado; se não jogou, retorna 0
+// Busca a posição exata e a pontuação total do usuário na view vw_posicao_usuario
 function buscarPosicaoUsuario(id_usuario) {
     var instrucaoSql = `
-        SELECT 
-            COALESCE(SUM(pontuacao), 0) AS pontuacao_total
-        FROM tentativa_quiz
+        SELECT pontuacao_total, posicao
+        FROM vw_posicao_usuario
         WHERE id_usuario = ${id_usuario};
     `;
     return database.executar(instrucaoSql);

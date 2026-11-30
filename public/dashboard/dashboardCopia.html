@@ -295,19 +295,25 @@
         fetch("/quizzes/maior_pontuacao", {
             method: "GET",
             headers: {"x-user-id": idUsuario}
-        }).then(function (res) {
-            if (!res.ok) return;
-            return res.json().then(function (dados) {
-                var labels = dados.map(function (d) {return d.titulo;});
-                var data = dados.map(function (d) {return Number(d.maior_pontuacao) || 0;});
+                }).then(function (res) {
+                    if (!res.ok) return;
+                return res.json().then(function (dados) {
+                var lista = Array.isArray(dados) ? dados : [];
+                var labels = lista.map(function (d) {return d.titulo || "Sem título";});
+                var data = lista.map(function (d) {return Number(d.pontuacao_total) || 0;});
 
-                var ctx = document.getElementById("graficoBar").getContext("2d");
-                new Chart(ctx, {
+                var canvas = document.getElementById("graficoBar");
+                var ctx = canvas.getContext("2d");
+                // remove gráfico anterior se existir
+                if (canvas._chartInstance) {
+                    canvas._chartInstance.destroy();
+                }
+                var chart = new Chart(ctx, {
                     type: "bar",
                     data: {
                         labels: labels,
                         datasets: [{
-                            label: "Maior pontuação por quiz",
+                            label: "Pontuação por quiz (pontos obtidos)",
                             data: data,
                             borderColor: "green",
                             backgroundColor: "rgba(0,128,0,0.6)"
@@ -318,10 +324,12 @@
                         maintainAspectRatio: false,
                         devicePixelRatio: window.devicePixelRatio || 1,
                         scales: {
-                            y: {beginAtZero: true, max: 100}
+                            y: { beginAtZero: true }
                         }
                     }
                 });
+                // guarda instância para possível destruição futura
+                canvas._chartInstance = chart;
             });
         }).catch(function (erro) {
             console.log("#ERRO ao buscar maior pontuação: " + erro);
