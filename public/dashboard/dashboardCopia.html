@@ -349,12 +349,14 @@
             return res.json().then(function (dados) {
                 var posicaoEl = document.querySelector(".posicao.podio p");
                 if (posicaoEl) {
+                    // O model agora retorna 'posicao' que pode ser NULL quando não há pontos.
+                    var rank = (dados.posicao != null) ? dados.posicao : null;
                     if (Number(dados.pontuacao_total) == 0) {
                         posicaoEl.innerHTML = "Você não está em nenhuma posição com 0 pontos";
-                    } else if (dados.posicao == null) {
+                    } else if (rank == null) {
                         posicaoEl.innerHTML = "Você ainda não realizou quizzes.";
                     } else {
-                        posicaoEl.innerHTML = "Sua posição é " + dados.posicao + " com " + formatarNumero(Number(dados.pontuacao_total) || 0) + " pontos";
+                        posicaoEl.innerHTML = "Sua posição é " + rank + " com " + formatarNumero(Number(dados.pontuacao_total) || 0) + " pontos";
                     }
                 }
             });
